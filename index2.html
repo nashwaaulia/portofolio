@@ -772,7 +772,12 @@
         <p style="margin-top: 0.5rem;">Dibuat dengan ❤️ dan geminiAI</p>
     </footer>
 
+    <!-- Link ke file JavaScript eksternal -->
+    <script src="script.js"></script>
+    
+    <!-- Script dasar untuk theme toggle (fallback) -->
     <script>
+        // Theme toggle sederhana sebagai fallback
         const themeToggle = document.getElementById('themeToggle');
         const body = document.body;
         const modeIcon = document.getElementById('modeIcon');
@@ -788,18 +793,20 @@
             modeText.textContent = 'Siang';
         }
 
-        themeToggle.addEventListener('click', () => {
-            body.classList.toggle('dark-mode');
-            if (body.classList.contains('dark-mode')) {
-                modeIcon.textContent = '🌙';
-                modeText.textContent = 'Malam';
-                localStorage.setItem('theme', 'dark');
-            } else {
-                modeIcon.textContent = '☀️';
-                modeText.textContent = 'Siang';
-                localStorage.setItem('theme', 'light');
-            }
-        });
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                if (body.classList.contains('dark-mode')) {
+                    modeIcon.textContent = '🌙';
+                    modeText.textContent = 'Malam';
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    modeIcon.textContent = '☀️';
+                    modeText.textContent = 'Siang';
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        }
     </script>
 </body>
 </html>
